@@ -1,103 +1,128 @@
-import Image from "next/image";
+"use client";
+import React from "react";
 
-export default function Home() {
+const HomePage = () => {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-gray-50 to-blue-100 text-gray-900">
+      {/* Navbar */}
+      <header className="bg-white/80 backdrop-blur-md shadow-md sticky top-0 z-50">
+        <div className="container mx-auto px-6 py-4 flex justify-between items-center">
+          <h1 className="text-2xl font-bold text-blue-600">TechNova</h1>
+          <nav className="space-x-6 hidden md:flex font-medium">
+            <a href="#" className="hover:text-blue-600 transition-colors">Home</a>
+            <a href="#features" className="hover:text-blue-600 transition-colors">Features</a>
+            <a href="#pricing" className="hover:text-blue-600 transition-colors">Pricing</a>
+            <a href="#contact" className="hover:text-blue-600 transition-colors">Contact</a>
+          </nav>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </header>
+
+      {/* Hero Section */}
+      <section className="flex flex-col items-center justify-center text-center py-28 px-6 bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
+        <h2 className="text-6xl font-extrabold mb-6 leading-tight">
+          Build Smarter, Scale Faster
+        </h2>
+        <p className="text-xl max-w-2xl mb-8">
+          TechNova empowers startups and businesses with AI-driven tools,
+          automation, and analytics to accelerate growth.
+        </p>
+        <div className="space-x-4">
+          <button className="px-8 py-3 bg-white text-blue-600 font-semibold rounded-full hover:scale-105 transition-transform shadow-lg">
+            Get Started
+          </button>
+          <button className="px-8 py-3 bg-blue-800 text-white font-semibold rounded-full hover:scale-105 transition-transform shadow-lg">
+            Learn More
+          </button>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="container mx-auto px-6 py-20">
+        <h3 className="text-4xl font-bold text-center mb-14">Our Features</h3>
+        <div className="grid gap-10 md:grid-cols-3">
+          {[
+            {
+              title: "AI Automation",
+              desc: "Save time and resources with advanced AI workflows tailored to your business.",
+            },
+            {
+              title: "Scalable Cloud",
+              desc: "Seamlessly grow with our secure and reliable cloud infrastructure.",
+            },
+            {
+              title: "Analytics Dashboard",
+              desc: "Monitor performance and gain insights with real-time analytics.",
+            },
+          ].map((feature, i) => (
+            <div
+              key={i}
+              className="bg-white rounded-2xl shadow-md p-8 hover:shadow-2xl hover:-translate-y-2 transition-all"
+            >
+              <h4 className="text-xl font-semibold mb-3">{feature.title}</h4>
+              <p className="text-gray-600">{feature.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Pricing Section */}
+      <section id="pricing" className="bg-gray-100 py-20">
+        <div className="container mx-auto px-6">
+          <h3 className="text-4xl font-bold text-center mb-14">Pricing Plans</h3>
+          <div className="grid gap-10 md:grid-cols-3">
+            {[
+              {
+                plan: "Starter",
+                price: "$9/mo",
+                desc: "Perfect for individuals and small projects.",
+              },
+              {
+                plan: "Pro",
+                price: "$29/mo",
+                desc: "Ideal for growing teams and startups.",
+              },
+              {
+                plan: "Enterprise",
+                price: "$99/mo",
+                desc: "For large-scale businesses with advanced needs.",
+              },
+            ].map((pkg, i) => (
+              <div
+                key={i}
+                className="bg-white rounded-2xl shadow-md p-10 text-center hover:shadow-2xl hover:-translate-y-2 transition-all"
+              >
+                <h4 className="text-2xl font-bold mb-2">{pkg.plan}</h4>
+                <p className="text-4xl font-extrabold text-blue-600 mb-4">
+                  {pkg.price}
+                </p>
+                <p className="text-gray-600 mb-8">{pkg.desc}</p>
+                <button className="px-6 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors">
+                  Choose Plan
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="container mx-auto px-6 py-20 text-center">
+        <h3 className="text-4xl font-bold mb-6">Get in Touch</h3>
+        <p className="text-gray-600 mb-8 max-w-xl mx-auto">
+          Have questions or want to work with us? Our team is ready to help you
+          achieve your goals.
+        </p>
+        <button className="px-8 py-3 bg-gradient-to-r from-blue-600 to-indigo-700 text-white rounded-full hover:scale-105 transition-transform shadow-lg">
+          Contact Us
+        </button>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-gray-400 text-center py-10 mt-10">
+        <p>© 2025 TechNova. Built with Next.js & TailwindCSS.</p>
       </footer>
     </div>
   );
-}
+};
+
+export default HomePage;
